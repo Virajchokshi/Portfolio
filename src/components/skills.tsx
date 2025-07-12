@@ -2,24 +2,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { ReactLogo } from "./icons/react-logo";
-import { TypescriptLogo } from "./icons/typescript-logo";
-import { TailwindLogo } from "./icons/tailwind-logo";
-import { FigmaLogo } from "./icons/figma-logo";
 import { NextLogo } from "./icons/next-logo";
 import { NodeLogo } from "./icons/node-logo";
-import { FirebaseLogo } from "./icons/firebase-logo";
-import { GitLogo } from "./icons/git-logo";
 import { MySqlLogo } from "./icons/mysql-logo";
 import { JsLogo } from "./icons/js-logo";
-import { Badge } from "./ui/badge";
+import { HtmlCssLogo } from "./icons/html-css-logo";
+import { RestApiLogo } from "./icons/rest-api-logo";
+import { PhpLogo } from "./icons/php-logo";
+import { JavaLogo } from "./icons/java-logo";
+import { PostgresqlLogo } from "./icons/postgresql-logo";
+import { AwsLogo } from "./icons/aws-logo";
+import { MongodbLogo } from "./icons/mongodb-logo";
 
 interface Skill {
   name: string;
@@ -37,6 +31,16 @@ const skillCategories: SkillCategory[] = [
     title: "Frontend Development",
     skills: [
       {
+        name: "HTML/CSS",
+        proficiency: 95,
+        icon: <HtmlCssLogo className="h-12 w-12" />,
+      },
+      {
+        name: "JavaScript",
+        proficiency: 90,
+        icon: <JsLogo className="h-12 w-12" />,
+      },
+      {
         name: "React",
         proficiency: 90,
         icon: <ReactLogo className="h-12 w-12 text-primary" />,
@@ -45,26 +49,6 @@ const skillCategories: SkillCategory[] = [
         name: "Next.js",
         proficiency: 85,
         icon: <NextLogo className="h-12 w-12 text-primary" />,
-      },
-      {
-        name: "TypeScript",
-        proficiency: 80,
-        icon: <TypescriptLogo className="h-12 w-12" />,
-      },
-      {
-        name: "JavaScript",
-        proficiency: 95,
-        icon: <JsLogo className="h-12 w-12" />,
-      },
-      {
-        name: "Tailwind CSS",
-        proficiency: 95,
-        icon: <TailwindLogo className="h-12 w-12 text-primary" />,
-      },
-      {
-        name: "Figma",
-        proficiency: 75,
-        icon: <FigmaLogo className="h-12 w-12" />,
       },
     ],
   },
@@ -77,33 +61,48 @@ const skillCategories: SkillCategory[] = [
         icon: <NodeLogo className="h-12 w-12 text-primary" />,
       },
       {
-        name: "Firebase",
-        proficiency: 80,
-        icon: <FirebaseLogo className="h-12 w-12" />,
+        name: "REST API",
+        proficiency: 90,
+        icon: <RestApiLogo className="h-12 w-12 text-primary" />,
+      },
+      {
+        name: "Core PHP",
+        proficiency: 75,
+        icon: <PhpLogo className="h-12 w-12" />,
+      },
+      {
+        name: "Java",
+        proficiency: 70,
+        icon: <JavaLogo className="h-12 w-12" />,
       },
     ],
   },
   {
-    title: "Databases & Tools",
+    title: "Databases & DevOps",
     skills: [
       {
         name: "MySQL",
-        proficiency: 75,
-        icon: <MySqlLogo className="h-12 w-12 text-primary" />,
+        proficiency: 85,
+        icon: <MySqlLogo className="h-12 w-12" />,
       },
       {
-        name: "Git",
-        proficiency: 90,
-        icon: <GitLogo className="h-12 w-12 text-primary" />,
+        name: "PostgreSQL",
+        proficiency: 80,
+        icon: <PostgresqlLogo className="h-12 w-12" />,
+      },
+       {
+        name: "MongoDB",
+        proficiency: 75,
+        icon: <MongodbLogo className="h-12 w-12" />,
+      },
+      {
+        name: "AWS",
+        proficiency: 70,
+        icon: <AwsLogo className="h-12 w-12" />,
       },
     ],
   },
 ];
-
-const otherSkills = [
-    "Python", "Flutter", "Core PHP", "Django", "TensorFlow",
-    "Scikit-Learn", "MySQL", "Firebase", "OpenAI API", "HTML5", "CSS3", "JavaScript"
-]
 
 const SkillCircle = ({ skill }: { skill: Skill }) => {
   return (
@@ -164,16 +163,6 @@ const Skills = () => {
             </div>
           </div>
         ))}
-      </div>
-      <div className="mt-24">
-        <h3 className="mb-8 text-center text-2xl font-bold text-primary">Other Technologies</h3>
-        <div className="flex flex-wrap justify-center gap-4">
-            {otherSkills.map(skill => (
-                <Badge key={skill} variant="secondary" className="px-4 py-2 text-lg">
-                    {skill}
-                </Badge>
-            ))}
-        </div>
       </div>
     </section>
   );
