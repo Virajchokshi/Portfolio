@@ -39,7 +39,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col pb-20 md:pb-0">
       <ParticleBackground />
       <Header />
       <main className="md:ml-16">

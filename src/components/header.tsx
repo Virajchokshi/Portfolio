@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Home, User, Briefcase, Code, Mail } from "lucide-react";
 import {
   Tooltip,
@@ -19,32 +20,48 @@ const navItems = [
 
 const Header = () => {
   return (
-    <TooltipProvider>
-      <header className="fixed bottom-0 left-0 z-50 flex w-full flex-row items-center justify-between border-t bg-background/95 p-2 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:top-0 md:h-full md:w-16 md:flex-col md:border-r md:border-t-0 md:py-4">
-        <div className="flex flex-row items-center gap-x-4 md:flex-col md:gap-y-4">
-          <nav className="flex flex-row items-center gap-x-2 md:flex-col md:gap-y-4">
+    <header className="fixed bottom-0 left-0 z-50 w-full border-t bg-background/95 p-2 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:top-0 md:h-full md:w-16 md:border-r md:border-t-0 md:p-0 md:py-4">
+      {/* Desktop Sidebar */}
+      <TooltipProvider>
+        <div className="hidden h-full flex-col items-center justify-between md:flex">
+          <nav className="flex flex-col items-center gap-y-4 pt-4">
             {navItems.map((item, index) => (
               <Tooltip key={index}>
                 <TooltipTrigger asChild>
-                  <a
+                  <Link
                     href={item.href}
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     {item.icon}
-                  </a>
+                  </Link>
                 </TooltipTrigger>
-                <TooltipContent side="right" className="hidden md:block">
+                <TooltipContent side="right">
                   <p>{item.label}</p>
                 </TooltipContent>
               </Tooltip>
             ))}
           </nav>
+          <div className="pb-4">
+            <ThemeToggle />
+          </div>
         </div>
-        <div className="mr-2 md:mr-0">
+      </TooltipProvider>
+
+      {/* Mobile Bottom Bar */}
+      <div className="flex w-full items-center justify-around md:hidden">
+        {navItems.map((item, index) => (
+          <Link
+            key={index}
+            href={item.href}
+            className="flex flex-col items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {item.icon}
+            <span className="text-[10px]">{item.label}</span>
+          </Link>
+        ))}
          <ThemeToggle />
-        </div>
-      </header>
-    </TooltipProvider>
+      </div>
+    </header>
   );
 };
 
