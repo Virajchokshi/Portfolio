@@ -11,38 +11,47 @@ const ParticleBackground = () => {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
+    let width, height, columns, drops, dropWords;
     const programmingWords = [
       "<html>", "CSS", "JavaScript", "React", "Next.js", "Node.js", "SQL",
       "<div>", "<span>", "const", "let", "() =>", "import", "export", "API",
       "Git", "TypeScript", "Props", "State", "useEffect", "useState", "<a>"
     ];
     const fontSize = 18;
-    const columns = Math.floor(width / (fontSize * 2)); 
 
-    const drops = [];
-    const dropWords = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = Math.random() * -height; 
-      dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
-    }
+    const initialize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      columns = Math.floor(width / (fontSize * 1.5));
+      drops = [];
+      dropWords = [];
+
+      for (let i = 0; i < columns; i++) {
+        drops[i] = Math.random() * -height;
+        dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
+      }
+    };
+    
+    initialize();
 
     function draw() {
+      if (!ctx) return;
       ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = "hsl(var(--primary))";
+      const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+      ctx.fillStyle = `hsl(${primaryColor})`;
       ctx.font = `${fontSize}px monospace`;
       
       for (let i = 0; i < drops.length; i++) {
         const text = dropWords[i];
-        ctx.fillText(text, i * fontSize * 2, drops[i]);
+        if (text) {
+          ctx.fillText(text, i * fontSize * 1.5, drops[i]);
+        }
         
         drops[i] += fontSize; 
 
-        if (drops[i] > height) {
+        if (drops[i] > height && Math.random() > 0.975) {
           drops[i] = 0;
           dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
         }
@@ -56,8 +65,9 @@ const ParticleBackground = () => {
     }
 
     const handleResize = () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+      cancelAnimationFrame(animationFrameId);
+      initialize();
+      animate();
     }
     
     animate();
