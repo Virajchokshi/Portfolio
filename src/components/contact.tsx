@@ -57,10 +57,10 @@ const Contact = () => {
             <p className="text-muted-foreground">
                 Have a project in mind or just want to say hi? Fill out the form or use the contact information below. I look forward to hearing from you!
             </p>
-            <div className="space-y-4 text-lg">
+            <div className="space-y-4 text-base md:text-lg">
                 <div className="flex items-center gap-4">
                     <Mail className="h-6 w-6 text-primary"/>
-                    <span className="text-muted-foreground">darshan.patel@example.com</span>
+                    <span className="text-muted-foreground break-all">darshan.patel@example.com</span>
                 </div>
                 <div className="flex items-center gap-4">
                     <Phone className="h-6 w-6 text-primary"/>
@@ -72,7 +72,7 @@ const Contact = () => {
                 </div>
             </div>
         </div>
-        <Card className="bg-card/50 p-8 backdrop-blur">
+        <Card className="bg-card/50 p-4 md:p-8 backdrop-blur">
           <CardContent className="p-0">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -115,7 +115,7 @@ const Contact = () => {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" size="lg">Send Message</Button>
+                <Button type="submit" size="lg" className="w-full sm:w-auto">Send Message</Button>
               </form>
             </Form>
           </CardContent>

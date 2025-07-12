@@ -107,7 +107,7 @@ const skillCategories: SkillCategory[] = [
 const SkillCircle = ({ skill }: { skill: Skill }) => {
   return (
     <div className="flex flex-col items-center gap-2 text-center">
-      <div className="relative h-40 w-40 rounded-full bg-background p-2">
+      <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full bg-background p-2">
         <motion.div
           className="absolute inset-0 rounded-full border-[10px] border-border"
           style={{
@@ -121,13 +121,13 @@ const SkillCircle = ({ skill }: { skill: Skill }) => {
         />
         <div className="absolute inset-[10px] rounded-full bg-background" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-card/50">
+          <div className="relative flex h-24 w-24 md:h-32 md:w-32 items-center justify-center rounded-full bg-card/50">
             {skill.icon}
           </div>
         </div>
       </div>
-      <p className="text-lg font-semibold text-foreground">{skill.name}</p>
-      <p className="text-md text-muted-foreground">{skill.proficiency}%</p>
+      <p className="text-base md:text-lg font-semibold text-foreground">{skill.name}</p>
+      <p className="text-sm md:text-md text-muted-foreground">{skill.proficiency}%</p>
     </div>
   );
 };

@@ -20,9 +20,9 @@ const navItems = [
 const Header = () => {
   return (
     <TooltipProvider>
-      <header className="fixed left-0 top-0 z-50 flex h-full w-16 flex-col items-center justify-between border-r bg-background/95 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="flex flex-col items-center gap-y-4">
-          <nav className="flex flex-col items-center gap-y-4">
+      <header className="fixed bottom-0 left-0 z-50 flex w-full flex-row items-center justify-between border-t bg-background/95 p-2 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:top-0 md:h-full md:w-16 md:flex-col md:border-r md:border-t-0 md:py-4">
+        <div className="flex flex-row items-center gap-x-4 md:flex-col md:gap-y-4">
+          <nav className="flex flex-row items-center gap-x-2 md:flex-col md:gap-y-4">
             {navItems.map((item, index) => (
               <Tooltip key={index}>
                 <TooltipTrigger asChild>
@@ -33,14 +33,16 @@ const Header = () => {
                     {item.icon}
                   </a>
                 </TooltipTrigger>
-                <TooltipContent side="right">
+                <TooltipContent side="right" className="hidden md:block">
                   <p>{item.label}</p>
                 </TooltipContent>
               </Tooltip>
             ))}
           </nav>
         </div>
-        <ThemeToggle />
+        <div className="mr-2 md:mr-0">
+         <ThemeToggle />
+        </div>
       </header>
     </TooltipProvider>
   );

@@ -42,20 +42,20 @@ export default function Home() {
     <div className="flex flex-col">
       <ParticleBackground />
       <Header />
-      <main className="ml-16">
+      <main className="md:ml-16">
         <AnimatedSection id="home" className="min-h-screen flex items-center justify-center">
           <Hero />
         </AnimatedSection>
-        <AnimatedSection id="about" className="min-h-screen flex items-center justify-center p-8">
+        <AnimatedSection id="about" className="min-h-screen flex items-center justify-center p-4 md:p-8">
           <About />
         </AnimatedSection>
-        <AnimatedSection id="projects" className="min-h-screen flex items-center justify-center p-8">
+        <AnimatedSection id="projects" className="min-h-screen flex items-center justify-center p-4 md:p-8">
           <Projects />
         </AnimatedSection>
-        <AnimatedSection id="skills" className="min-h-screen flex items-center justify-center p-8">
+        <AnimatedSection id="skills" className="min-h-screen flex items-center justify-center p-4 md:p-8">
           <Skills />
         </AnimatedSection>
-        <AnimatedSection id="contact" className="min-h-screen flex items-center justify-center p-8">
+        <AnimatedSection id="contact" className="min-h-screen flex items-center justify-center p-4 md:p-8">
           <Contact />
         </AnimatedSection>
       </main>

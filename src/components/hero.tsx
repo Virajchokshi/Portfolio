@@ -36,18 +36,18 @@ const Hero = () => {
 
 
   return (
-    <div className="relative flex flex-col items-center justify-center text-center">
+    <div className="relative flex flex-col items-center justify-center text-center px-4">
       <div className="space-y-4">
-        <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
           Hi, I'm Darshan Patel
         </h1>
-        <p className="text-2xl text-muted-foreground min-h-[3rem]">
+        <p className="text-xl sm:text-2xl text-muted-foreground min-h-[3rem]">
           I'm {text}
           <span className="animate-pulse">|</span>
         </p>
       </div>
 
-      <div className="mt-8 flex gap-4">
+      <div className="mt-8 flex flex-col sm:flex-row gap-4">
         <Link href="#contact" passHref>
           <Button size="lg">Contact Me</Button>
         </Link>
@@ -71,7 +71,7 @@ const Hero = () => {
         </a>
       </div>
 
-       <div className="absolute -bottom-20">
+       <div className="absolute -bottom-20 hidden md:block">
          <Link href="#about" passHref>
           <ArrowDown className="h-6 w-6 text-muted-foreground animate-bounce cursor-pointer" />
          </Link>

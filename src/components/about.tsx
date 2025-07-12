@@ -41,7 +41,7 @@ const About = () => {
         About Me
       </h2>
       <div className="flex flex-col items-center gap-16">
-        <div className="relative h-64 w-64 flex-shrink-0 md:h-80 md:w-80">
+        <div className="relative h-48 w-48 flex-shrink-0 md:h-80 md:w-80">
           <Image
             src="https://placehold.co/400x400.png"
             alt="Darshan Patel"
@@ -59,7 +59,7 @@ const About = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-center">
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base text-muted-foreground md:text-lg">
               I am a passionate and results-driven Full Stack Developer with a
               knack for creating dynamic and user-friendly web applications.
               My journey in tech started with a deep curiosity for how things
@@ -67,7 +67,7 @@ const About = () => {
               innovate, and solve complex problems.
             </p>
             <Separator className="my-6" />
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base text-muted-foreground md:text-lg">
               With a strong foundation in both front-end and back-end
               technologies, I thrive on turning ideas into reality. I'm a firm
               believer in clean code, elegant design, and continuous
@@ -83,22 +83,22 @@ const About = () => {
         <h3 className="mb-12 text-center text-3xl font-bold text-foreground">
           Work Experience
         </h3>
-        <div className="relative pl-10 before:absolute before:left-4 before:top-2 before:h-full before:w-0.5 before:bg-border">
+        <div className="relative pl-6 md:pl-10 before:absolute before:left-2 md:before:left-4 before:top-2 before:h-full before:w-0.5 before:bg-border">
           {experience.map((job, index) => (
             <div key={index} className="relative mb-12">
-              <div className="absolute -left-[2.1rem] top-1.5 h-8 w-8 rounded-full border-4 border-background bg-primary" />
+              <div className="absolute -left-[1.35rem] md:-left-[2.1rem] top-1.5 h-8 w-8 rounded-full border-4 border-background bg-primary" />
               <Card className="bg-card/50 backdrop-blur transition-all duration-300 hover:shadow-primary/10">
                 <CardHeader>
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div>
-                      <CardTitle className="text-2xl font-bold text-primary">
+                      <CardTitle className="text-xl md:text-2xl font-bold text-primary">
                         {job.title}
                       </CardTitle>
-                      <p className="text-lg font-medium text-primary/80">
+                      <p className="text-base md:text-lg font-medium text-primary/80">
                         {job.company}
                       </p>
                     </div>
-                    <div className="text-right text-sm text-muted-foreground">
+                    <div className="text-left sm:text-right text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4" />
                         <span>{job.date}</span>
