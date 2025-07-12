@@ -8,33 +8,44 @@ const ParticleBackground = () => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const columns = Math.floor(width / 20);
+    const programmingWords = [
+      "<html>", "CSS", "JavaScript", "React", "Next.js", "Node.js", "SQL",
+      "<div>", "<span>", "const", "let", "() =>", "import", "export", "API",
+      "Git", "TypeScript", "Props", "State", "useEffect", "useState", "<a>"
+    ];
+    const fontSize = 18;
+    const columns = Math.floor(width / (fontSize * 2)); 
+
     const drops = [];
+    const dropWords = [];
     for (let i = 0; i < columns; i++) {
-      drops[i] = 1;
+      drops[i] = Math.random() * -height; 
+      dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
     }
 
-    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
     function draw() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = "#fff"; 
-      ctx.font = "15px monospace";
+      ctx.fillStyle = "hsl(var(--primary))";
+      ctx.font = `${fontSize}px monospace`;
+      
       for (let i = 0; i < drops.length; i++) {
-        const text = characters.charAt(Math.floor(Math.random() * characters.length));
-        ctx.fillText(text, i * 20, drops[i] * 20);
+        const text = dropWords[i];
+        ctx.fillText(text, i * fontSize * 2, drops[i]);
+        
+        drops[i] += fontSize; 
 
-        if (drops[i] * 20 > height && Math.random() > 0.975) {
+        if (drops[i] > height) {
           drops[i] = 0;
+          dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
         }
-        drops[i]++;
       }
     }
     
@@ -62,7 +73,7 @@ const ParticleBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full bg-background"
+      className="fixed inset-0 -z-10 h-full w-full bg-background opacity-50"
     />
   );
 };
