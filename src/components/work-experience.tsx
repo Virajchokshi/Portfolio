@@ -31,7 +31,7 @@ const WorkExperience = () => {
         {experienceData.map((item, index) => (
           <div key={index} className="relative mb-8">
             <div className="absolute -left-0.5 top-1 h-3 w-3 rounded-full bg-primary transform -translate-x-1/2"></div>
-            <Card className="ml-4">
+            <Card className="ml-4 transition-all duration-300 hover:shadow-lg hover:border-primary/50">
               <CardHeader>
                 <div className="flex justify-between items-start">
                   <div>

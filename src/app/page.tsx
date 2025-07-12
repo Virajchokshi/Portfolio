@@ -8,6 +8,7 @@ import TechGrid from "@/components/tech-grid";
 import AiDescriptionGenerator from "@/components/ai-description-generator";
 import LoadingScreen from "@/components/loading-screen";
 import { Footer } from "@/components/footer";
+import AnimatedBackground from "@/components/animated-background";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,8 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col relative z-10">
+      <AnimatedBackground />
       <Header />
       <main className="flex-1">
         <div className="container mx-auto px-4 py-8 md:py-12">
