@@ -11,24 +11,28 @@ const ParticleBackground = () => {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    let width, height, columns, drops, dropWords;
+    let width, height;
     const programmingWords = [
       "<html>", "CSS", "JavaScript", "React", "Next.js", "Node.js", "SQL",
       "<div>", "<span>", "const", "let", "() =>", "import", "export", "API",
       "Git", "TypeScript", "Props", "State", "useEffect", "useState", "<a>"
     ];
-    const fontSize = 18;
+    const fontSize = 16;
+    let particles = [];
+    const particleCount = 50;
 
     const initialize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / (fontSize * 1.5));
-      drops = [];
-      dropWords = [];
-
-      for (let i = 0; i < columns; i++) {
-        drops[i] = Math.random() * -height;
-        dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.5, // Slower speed
+          vy: (Math.random() - 0.5) * 0.5, // Slower speed
+          text: programmingWords[Math.floor(Math.random() * programmingWords.length)],
+        });
       }
     };
     
@@ -36,26 +40,39 @@ const ParticleBackground = () => {
 
     function draw() {
       if (!ctx) return;
-      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
       ctx.fillStyle = `hsl(${primaryColor})`;
       ctx.font = `${fontSize}px monospace`;
-      
-      for (let i = 0; i < drops.length; i++) {
-        const text = dropWords[i];
-        if (text) {
-          ctx.fillText(text, i * fontSize * 1.5, drops[i]);
-        }
-        
-        drops[i] += fontSize; 
+      ctx.globalAlpha = 0.7;
 
-        if (drops[i] > height && Math.random() > 0.975) {
-          drops[i] = 0;
-          dropWords[i] = programmingWords[Math.floor(Math.random() * programmingWords.length)];
+      particles.forEach(p => {
+        ctx.fillText(p.text, p.x, p.y);
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+      });
+
+      // Connect particles
+      ctx.strokeStyle = `hsl(${primaryColor})`;
+      ctx.lineWidth = 0.5;
+      ctx.globalAlpha = 0.2;
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
         }
       }
+      ctx.globalAlpha = 1;
     }
     
     let animationFrameId;
@@ -83,7 +100,7 @@ const ParticleBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full bg-background opacity-50"
+      className="fixed inset-0 -z-10 h-full w-full bg-background opacity-20"
     />
   );
 };
