@@ -3,17 +3,17 @@
 import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Twitter, Instagram, ArrowDown } from "lucide-react";
+import Link from 'next/link';
 
 const roles = ["a Full Stack Developer", "a UI/UX Enthusiast", "a Tech Innovator"];
 
 const Hero = () => {
-  const [currentRole, setCurrentRole] = useState(roles[0]);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState('');
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
+  const [isDeleting, setIsDeleting] = useState(false);
+  
   useEffect(() => {
+    const typingSpeed = isDeleting ? 75 : 150;
     const handleTyping = () => {
       const fullText = roles[roleIndex];
       if (isDeleting) {
@@ -23,7 +23,6 @@ const Hero = () => {
       }
 
       if (!isDeleting && text === fullText) {
-        // Pause at end
         setTimeout(() => setIsDeleting(true), 2000);
       } else if (isDeleting && text === '') {
         setIsDeleting(false);
@@ -32,9 +31,8 @@ const Hero = () => {
     };
 
     const timer = setTimeout(handleTyping, typingSpeed);
-
     return () => clearTimeout(timer);
-  }, [text, isDeleting, roleIndex, roles, typingSpeed]);
+  }, [text, isDeleting, roleIndex]);
 
 
   return (
@@ -50,8 +48,12 @@ const Hero = () => {
       </div>
 
       <div className="mt-8 flex gap-4">
-        <Button size="lg">Contact Me</Button>
-        <Button size="lg" variant="outline">View Projects</Button>
+        <Link href="#contact" passHref>
+          <Button size="lg">Contact Me</Button>
+        </Link>
+        <Link href="#projects" passHref>
+          <Button size="lg" variant="outline">View Projects</Button>
+        </Link>
       </div>
 
       <div className="mt-8 flex gap-6">
@@ -70,7 +72,9 @@ const Hero = () => {
       </div>
 
        <div className="absolute -bottom-20">
-         <ArrowDown className="h-6 w-6 text-muted-foreground animate-bounce" />
+         <Link href="#about" passHref>
+          <ArrowDown className="h-6 w-6 text-muted-foreground animate-bounce cursor-pointer" />
+         </Link>
        </div>
     </div>
   );

@@ -10,11 +10,11 @@ import {
 import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
-  { icon: <Home />, label: "Home" },
-  { icon: <User />, label: "About" },
-  { icon: <Briefcase />, label: "Projects" },
-  { icon: <Code />, label: "Skills" },
-  { icon: <Mail />, label: "Contact" },
+  { icon: <Home />, label: "Home", href: "#home" },
+  { icon: <User />, label: "About", href: "#about" },
+  { icon: <Briefcase />, label: "Projects", href: "#projects" },
+  { icon: <Code />, label: "Skills", href: "#skills" },
+  { icon: <Mail />, label: "Contact", href: "#contact" },
 ];
 
 const Header = () => {
@@ -27,7 +27,7 @@ const Header = () => {
               <Tooltip key={index}>
                 <TooltipTrigger asChild>
                   <a
-                    href="#"
+                    href={item.href}
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     {item.icon}
