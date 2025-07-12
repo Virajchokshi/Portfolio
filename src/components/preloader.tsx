@@ -8,7 +8,6 @@ const Preloader = () => {
         <span className="mx-1 animate-pulse-fast" style={{ animationDelay: '0.2s' }}>/</span>
         <span className="animate-pulse-fast" style={{ animationDelay: '0.4s' }}>&gt;</span>
       </div>
-      <p className="mt-4 text-lg text-muted-foreground animate-pulse" style={{ animationDelay: '0.6s' }}>Loading Portfolio...</p>
     </div>
   );
 };
